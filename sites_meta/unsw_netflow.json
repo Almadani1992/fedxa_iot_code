@@ -1,0 +1,518 @@
+{
+ "site": "unsw_netflow",
+ "source": "unsw",
+ "exporter": "netflow",
+ "inputs": [
+  "data/raw/uq/f7546561558c07c5_NFV3DATA-A11964_A11964.zip::NF-UNSW-NB15-v3.csv"
+ ],
+ "num_cols": [
+  "IN_BYTES",
+  "IN_PKTS",
+  "OUT_BYTES",
+  "OUT_PKTS",
+  "FLOW_DURATION_MILLISECONDS",
+  "DURATION_IN",
+  "DURATION_OUT",
+  "MIN_TTL",
+  "MAX_TTL",
+  "LONGEST_FLOW_PKT",
+  "SHORTEST_FLOW_PKT",
+  "MIN_IP_PKT_LEN",
+  "MAX_IP_PKT_LEN",
+  "SRC_TO_DST_SECOND_BYTES",
+  "DST_TO_SRC_SECOND_BYTES",
+  "RETRANSMITTED_IN_BYTES",
+  "RETRANSMITTED_IN_PKTS",
+  "RETRANSMITTED_OUT_BYTES",
+  "RETRANSMITTED_OUT_PKTS",
+  "SRC_TO_DST_AVG_THROUGHPUT",
+  "DST_TO_SRC_AVG_THROUGHPUT",
+  "NUM_PKTS_UP_TO_128_BYTES",
+  "NUM_PKTS_128_TO_256_BYTES",
+  "NUM_PKTS_256_TO_512_BYTES",
+  "NUM_PKTS_512_TO_1024_BYTES",
+  "NUM_PKTS_1024_TO_1514_BYTES",
+  "TCP_WIN_MAX_IN",
+  "TCP_WIN_MAX_OUT",
+  "DNS_TTL_ANSWER",
+  "SRC_TO_DST_IAT_MIN",
+  "SRC_TO_DST_IAT_MAX",
+  "SRC_TO_DST_IAT_AVG",
+  "SRC_TO_DST_IAT_STDDEV",
+  "DST_TO_SRC_IAT_MIN",
+  "DST_TO_SRC_IAT_MAX",
+  "DST_TO_SRC_IAT_AVG",
+  "DST_TO_SRC_IAT_STDDEV"
+ ],
+ "cat_cols": [
+  "PROTOCOL",
+  "L7_PROTO",
+  "TCP_FLAGS",
+  "CLIENT_TCP_FLAGS",
+  "SERVER_TCP_FLAGS",
+  "ICMP_TYPE",
+  "ICMP_IPV4_TYPE",
+  "DNS_QUERY_TYPE",
+  "FTP_COMMAND_RET_CODE"
+ ],
+ "descriptors": {
+  "IN_BYTES": {
+   "name": "IN_BYTES",
+   "quantity": "bytes",
+   "direction": "fwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "IN_PKTS": {
+   "name": "IN_PKTS",
+   "quantity": "pkts",
+   "direction": "fwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "OUT_BYTES": {
+   "name": "OUT_BYTES",
+   "quantity": "bytes",
+   "direction": "bwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "OUT_PKTS": {
+   "name": "OUT_PKTS",
+   "quantity": "pkts",
+   "direction": "bwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "FLOW_DURATION_MILLISECONDS": {
+   "name": "FLOW_DURATION_MILLISECONDS",
+   "quantity": "duration",
+   "direction": "both",
+   "stat": "value",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "DURATION_IN": {
+   "name": "DURATION_IN",
+   "quantity": "duration",
+   "direction": "fwd",
+   "stat": "value",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "DURATION_OUT": {
+   "name": "DURATION_OUT",
+   "quantity": "duration",
+   "direction": "bwd",
+   "stat": "value",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "MIN_TTL": {
+   "name": "MIN_TTL",
+   "quantity": "ttl",
+   "direction": "both",
+   "stat": "min",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "MAX_TTL": {
+   "name": "MAX_TTL",
+   "quantity": "ttl",
+   "direction": "both",
+   "stat": "max",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "LONGEST_FLOW_PKT": {
+   "name": "LONGEST_FLOW_PKT",
+   "quantity": "pkt_len",
+   "direction": "both",
+   "stat": "max",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "SHORTEST_FLOW_PKT": {
+   "name": "SHORTEST_FLOW_PKT",
+   "quantity": "pkt_len",
+   "direction": "both",
+   "stat": "min",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "MIN_IP_PKT_LEN": {
+   "name": "MIN_IP_PKT_LEN",
+   "quantity": "pkt_len",
+   "direction": "both",
+   "stat": "min",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "MAX_IP_PKT_LEN": {
+   "name": "MAX_IP_PKT_LEN",
+   "quantity": "pkt_len",
+   "direction": "both",
+   "stat": "max",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "SRC_TO_DST_SECOND_BYTES": {
+   "name": "SRC_TO_DST_SECOND_BYTES",
+   "quantity": "rate_bytes",
+   "direction": "fwd",
+   "stat": "value",
+   "unit": "bytes_per_s",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "DST_TO_SRC_SECOND_BYTES": {
+   "name": "DST_TO_SRC_SECOND_BYTES",
+   "quantity": "rate_bytes",
+   "direction": "bwd",
+   "stat": "value",
+   "unit": "bytes_per_s",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "RETRANSMITTED_IN_BYTES": {
+   "name": "RETRANSMITTED_IN_BYTES",
+   "quantity": "retrans_bytes",
+   "direction": "fwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "RETRANSMITTED_IN_PKTS": {
+   "name": "RETRANSMITTED_IN_PKTS",
+   "quantity": "retrans_pkts",
+   "direction": "fwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "RETRANSMITTED_OUT_BYTES": {
+   "name": "RETRANSMITTED_OUT_BYTES",
+   "quantity": "retrans_bytes",
+   "direction": "bwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "RETRANSMITTED_OUT_PKTS": {
+   "name": "RETRANSMITTED_OUT_PKTS",
+   "quantity": "retrans_pkts",
+   "direction": "bwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "SRC_TO_DST_AVG_THROUGHPUT": {
+   "name": "SRC_TO_DST_AVG_THROUGHPUT",
+   "quantity": "rate_bytes",
+   "direction": "fwd",
+   "stat": "mean",
+   "unit": "bytes_per_s",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "DST_TO_SRC_AVG_THROUGHPUT": {
+   "name": "DST_TO_SRC_AVG_THROUGHPUT",
+   "quantity": "rate_bytes",
+   "direction": "bwd",
+   "stat": "mean",
+   "unit": "bytes_per_s",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "NUM_PKTS_UP_TO_128_BYTES": {
+   "name": "NUM_PKTS_UP_TO_128_BYTES",
+   "quantity": "pkt_size_bin",
+   "direction": "both",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "NUM_PKTS_128_TO_256_BYTES": {
+   "name": "NUM_PKTS_128_TO_256_BYTES",
+   "quantity": "pkt_size_bin",
+   "direction": "both",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "NUM_PKTS_256_TO_512_BYTES": {
+   "name": "NUM_PKTS_256_TO_512_BYTES",
+   "quantity": "pkt_size_bin",
+   "direction": "both",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "NUM_PKTS_512_TO_1024_BYTES": {
+   "name": "NUM_PKTS_512_TO_1024_BYTES",
+   "quantity": "pkt_size_bin",
+   "direction": "both",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "NUM_PKTS_1024_TO_1514_BYTES": {
+   "name": "NUM_PKTS_1024_TO_1514_BYTES",
+   "quantity": "pkt_size_bin",
+   "direction": "both",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "TCP_WIN_MAX_IN": {
+   "name": "TCP_WIN_MAX_IN",
+   "quantity": "win",
+   "direction": "fwd",
+   "stat": "max",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "TCP_WIN_MAX_OUT": {
+   "name": "TCP_WIN_MAX_OUT",
+   "quantity": "win",
+   "direction": "bwd",
+   "stat": "max",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "DNS_TTL_ANSWER": {
+   "name": "DNS_TTL_ANSWER",
+   "quantity": "dns_ttl",
+   "direction": "none",
+   "stat": "value",
+   "unit": "s",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "SRC_TO_DST_IAT_MIN": {
+   "name": "SRC_TO_DST_IAT_MIN",
+   "quantity": "iat",
+   "direction": "fwd",
+   "stat": "min",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "SRC_TO_DST_IAT_MAX": {
+   "name": "SRC_TO_DST_IAT_MAX",
+   "quantity": "iat",
+   "direction": "fwd",
+   "stat": "max",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "SRC_TO_DST_IAT_AVG": {
+   "name": "SRC_TO_DST_IAT_AVG",
+   "quantity": "iat",
+   "direction": "fwd",
+   "stat": "mean",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "SRC_TO_DST_IAT_STDDEV": {
+   "name": "SRC_TO_DST_IAT_STDDEV",
+   "quantity": "iat",
+   "direction": "fwd",
+   "stat": "std",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "DST_TO_SRC_IAT_MIN": {
+   "name": "DST_TO_SRC_IAT_MIN",
+   "quantity": "iat",
+   "direction": "bwd",
+   "stat": "min",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "DST_TO_SRC_IAT_MAX": {
+   "name": "DST_TO_SRC_IAT_MAX",
+   "quantity": "iat",
+   "direction": "bwd",
+   "stat": "max",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "DST_TO_SRC_IAT_AVG": {
+   "name": "DST_TO_SRC_IAT_AVG",
+   "quantity": "iat",
+   "direction": "bwd",
+   "stat": "mean",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "DST_TO_SRC_IAT_STDDEV": {
+   "name": "DST_TO_SRC_IAT_STDDEV",
+   "quantity": "iat",
+   "direction": "bwd",
+   "stat": "std",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:netflow"
+  },
+  "PROTOCOL": {
+   "name": "PROTOCOL",
+   "quantity": "protocol",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:netflow"
+  },
+  "L7_PROTO": {
+   "name": "L7_PROTO",
+   "quantity": "app_proto",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:netflow"
+  },
+  "TCP_FLAGS": {
+   "name": "TCP_FLAGS",
+   "quantity": "tcp_flags",
+   "direction": "both",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:netflow"
+  },
+  "CLIENT_TCP_FLAGS": {
+   "name": "CLIENT_TCP_FLAGS",
+   "quantity": "tcp_flags",
+   "direction": "fwd",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:netflow"
+  },
+  "SERVER_TCP_FLAGS": {
+   "name": "SERVER_TCP_FLAGS",
+   "quantity": "tcp_flags",
+   "direction": "bwd",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:netflow"
+  },
+  "ICMP_TYPE": {
+   "name": "ICMP_TYPE",
+   "quantity": "icmp_type",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:netflow"
+  },
+  "ICMP_IPV4_TYPE": {
+   "name": "ICMP_IPV4_TYPE",
+   "quantity": "icmp_type",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:netflow"
+  },
+  "DNS_QUERY_TYPE": {
+   "name": "DNS_QUERY_TYPE",
+   "quantity": "dns_qtype",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:netflow"
+  },
+  "FTP_COMMAND_RET_CODE": {
+   "name": "FTP_COMMAND_RET_CODE",
+   "quantity": "app_proto",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:netflow"
+  }
+ },
+ "dropped_identifiers": [
+  "FLOW_START_MILLISECONDS",
+  "FLOW_END_MILLISECONDS",
+  "IPV4_SRC_ADDR",
+  "L4_SRC_PORT",
+  "IPV4_DST_ADDR",
+  "L4_DST_PORT",
+  "DNS_QUERY_ID",
+  "Label",
+  "Attack"
+ ],
+ "parser_coverage": [
+  46,
+  46
+ ],
+ "rows_total_in_release": 2365424,
+ "family_counts_in_release": {
+  "Benign": 2237731,
+  "Fuzzers": 33816,
+  "Exploits": 42748,
+  "Backdoor": 4659,
+  "Scanning": 17074,
+  "Generic": 19651,
+  "DoS": 5980,
+  "Shellcode": 2381,
+  "Analysis": 1226,
+  "Worms": 158
+ },
+ "family_counts_sampled_dedup": {
+  "Exploits": 28406,
+  "Fuzzers": 24045,
+  "Benign": 19050,
+  "Scanning": 11904,
+  "Generic": 5723,
+  "DoS": 5351,
+  "Backdoor": 3654,
+  "Shellcode": 1687,
+  "Analysis": 1226,
+  "Worms": 140
+ },
+ "cap_per_family": 30000,
+ "duplicates_removed_in_sample": 39943,
+ "time_nan_fraction": 0.0,
+ "seconds": 40.3
+}

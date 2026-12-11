@@ -1,0 +1,396 @@
+{
+ "site": "toniot_zeek",
+ "source": "toniot",
+ "exporter": "zeek",
+ "inputs": [
+  "data/raw/toniot_zeek/Network_dataset_1.csv",
+  "data/raw/toniot_zeek/Network_dataset_2.csv",
+  "data/raw/toniot_zeek/Network_dataset_3.csv",
+  "data/raw/toniot_zeek/Network_dataset_4.csv",
+  "data/raw/toniot_zeek/Network_dataset_5.csv",
+  "data/raw/toniot_zeek/Network_dataset_6.csv",
+  "data/raw/toniot_zeek/Network_dataset_7.csv",
+  "data/raw/toniot_zeek/Network_dataset_8.csv",
+  "data/raw/toniot_zeek/Network_dataset_9.csv",
+  "data/raw/toniot_zeek/Network_dataset_10.csv",
+  "data/raw/toniot_zeek/Network_dataset_11.csv",
+  "data/raw/toniot_zeek/Network_dataset_12.csv",
+  "data/raw/toniot_zeek/Network_dataset_13.csv",
+  "data/raw/toniot_zeek/Network_dataset_14.csv",
+  "data/raw/toniot_zeek/Network_dataset_15.csv",
+  "data/raw/toniot_zeek/Network_dataset_16.csv",
+  "data/raw/toniot_zeek/Network_dataset_17.csv",
+  "data/raw/toniot_zeek/Network_dataset_18.csv",
+  "data/raw/toniot_zeek/Network_dataset_19.csv",
+  "data/raw/toniot_zeek/Network_dataset_20.csv",
+  "data/raw/toniot_zeek/Network_dataset_21.csv",
+  "data/raw/toniot_zeek/Network_dataset_22.csv",
+  "data/raw/toniot_zeek/Network_dataset_23.csv"
+ ],
+ "num_cols": [
+  "duration",
+  "dst_bytes",
+  "missed_bytes",
+  "src_pkts",
+  "src_ip_bytes",
+  "dst_pkts",
+  "dst_ip_bytes",
+  "http_trans_depth",
+  "http_request_body_len",
+  "http_response_body_len"
+ ],
+ "cat_cols": [
+  "proto",
+  "service",
+  "src_bytes",
+  "conn_state",
+  "dns_qclass",
+  "dns_qtype",
+  "dns_rcode",
+  "dns_AA",
+  "dns_RD",
+  "dns_RA",
+  "dns_rejected",
+  "ssl_version",
+  "ssl_cipher",
+  "ssl_resumed",
+  "ssl_established",
+  "http_method",
+  "http_version",
+  "http_status_code",
+  "weird_name",
+  "weird_addl",
+  "weird_notice"
+ ],
+ "descriptors": {
+  "duration": {
+   "name": "duration",
+   "quantity": "duration",
+   "direction": "both",
+   "stat": "value",
+   "unit": "s",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "dst_bytes": {
+   "name": "dst_bytes",
+   "quantity": "payload_len",
+   "direction": "bwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "missed_bytes": {
+   "name": "missed_bytes",
+   "quantity": "missed_bytes",
+   "direction": "both",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "src_pkts": {
+   "name": "src_pkts",
+   "quantity": "pkts",
+   "direction": "fwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "src_ip_bytes": {
+   "name": "src_ip_bytes",
+   "quantity": "ip_bytes",
+   "direction": "fwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "dst_pkts": {
+   "name": "dst_pkts",
+   "quantity": "pkts",
+   "direction": "bwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "dst_ip_bytes": {
+   "name": "dst_ip_bytes",
+   "quantity": "ip_bytes",
+   "direction": "bwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "http_trans_depth": {
+   "name": "http_trans_depth",
+   "quantity": "trans_depth",
+   "direction": "none",
+   "stat": "value",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "http_request_body_len": {
+   "name": "http_request_body_len",
+   "quantity": "payload_len",
+   "direction": "fwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "http_response_body_len": {
+   "name": "http_response_body_len",
+   "quantity": "payload_len",
+   "direction": "bwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "proto": {
+   "name": "proto",
+   "quantity": "protocol",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "service": {
+   "name": "service",
+   "quantity": "service",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "src_bytes": {
+   "name": "src_bytes",
+   "quantity": "payload_len",
+   "direction": "fwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:zeek"
+  },
+  "conn_state": {
+   "name": "conn_state",
+   "quantity": "conn_state",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "dns_qclass": {
+   "name": "dns_qclass",
+   "quantity": "dns_qclass",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "dns_qtype": {
+   "name": "dns_qtype",
+   "quantity": "dns_qtype",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "dns_rcode": {
+   "name": "dns_rcode",
+   "quantity": "dns_rcode",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "dns_AA": {
+   "name": "dns_AA",
+   "quantity": "dns_flag",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "dns_RD": {
+   "name": "dns_RD",
+   "quantity": "dns_flag",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "dns_RA": {
+   "name": "dns_RA",
+   "quantity": "dns_flag",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "dns_rejected": {
+   "name": "dns_rejected",
+   "quantity": "dns_flag",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "ssl_version": {
+   "name": "ssl_version",
+   "quantity": "ssl_flag",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "ssl_cipher": {
+   "name": "ssl_cipher",
+   "quantity": "ssl_flag",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "ssl_resumed": {
+   "name": "ssl_resumed",
+   "quantity": "ssl_flag",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "ssl_established": {
+   "name": "ssl_established",
+   "quantity": "ssl_flag",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "http_method": {
+   "name": "http_method",
+   "quantity": "http_field",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "http_version": {
+   "name": "http_version",
+   "quantity": "http_field",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "http_status_code": {
+   "name": "http_status_code",
+   "quantity": "http_field",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "weird_name": {
+   "name": "weird_name",
+   "quantity": "conn_state",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "weird_addl": {
+   "name": "weird_addl",
+   "quantity": "conn_state",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  },
+  "weird_notice": {
+   "name": "weird_notice",
+   "quantity": "conn_state",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:zeek"
+  }
+ },
+ "dropped_identifiers": [
+  "ts",
+  "src_ip",
+  "src_port",
+  "dst_ip",
+  "dst_port",
+  "dns_query",
+  "ssl_subject",
+  "ssl_issuer",
+  "http_uri",
+  "http_referrer",
+  "http_user_agent",
+  "http_orig_mime_types",
+  "http_resp_mime_types",
+  "label",
+  "type"
+ ],
+ "parser_coverage": [
+  31,
+  31
+ ],
+ "rows_total_in_release": 22339021,
+ "family_counts_in_release": {
+  "Benign": 796380,
+  "Scanning": 7140161,
+  "DoS": 3375328,
+  "Injection": 452659,
+  "DDoS": 6165008,
+  "BruteForce": 1718568,
+  "XSS": 2108944,
+  "Ransomware": 72805,
+  "Backdoor": 508116,
+  "MITM": 1052
+ },
+ "family_counts_sampled_dedup": {
+  "Injection": 29866,
+  "XSS": 28239,
+  "BruteForce": 25630,
+  "DDoS": 21925,
+  "Benign": 14568,
+  "Scanning": 4870,
+  "DoS": 2164,
+  "Backdoor": 1894,
+  "MITM": 1039,
+  "Ransomware": 249
+ },
+ "cap_per_family": 30000,
+ "duplicates_removed_in_sample": 140608,
+ "time_nan_fraction": 0.0,
+ "seconds": 185.7
+}

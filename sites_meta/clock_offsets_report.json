@@ -1,0 +1,110 @@
+{
+ "botiot_netflow": {
+  "reference": true
+ },
+ "botiot_cicflowmeter": {
+  "reference": "botiot_netflow",
+  "offset_hours": -10.0,
+  "score": 1.512,
+  "families_used": [
+   "DDoS",
+   "DoS",
+   "Scanning",
+   "Theft"
+  ],
+  "top3": [
+   [
+    -10.0,
+    1.512
+   ],
+   [
+    -11.0,
+    0.737
+   ],
+   [
+    -9.0,
+    0.719
+   ]
+  ]
+ },
+ "toniot_netflow": {
+  "reference": true
+ },
+ "toniot_zeek": {
+  "reference": "toniot_netflow",
+  "offset_hours": 0.0,
+  "score": 7.608,
+  "families_used": [
+   "Backdoor",
+   "BruteForce",
+   "DDoS",
+   "DoS",
+   "Injection",
+   "MITM",
+   "Ransomware",
+   "Scanning",
+   "XSS"
+  ],
+  "top3": [
+   [
+    0.0,
+    7.608
+   ]
+  ]
+ },
+ "toniot_cicflowmeter": {
+  "reference": "toniot_netflow",
+  "offset_hours": -10.0,
+  "score": 3.224,
+  "families_used": [
+   "Backdoor",
+   "BruteForce",
+   "DDoS",
+   "DoS",
+   "Injection",
+   "MITM",
+   "Ransomware",
+   "Scanning",
+   "XSS"
+  ],
+  "top3": [
+   [
+    -10.0,
+    3.224
+   ],
+   [
+    -9.0,
+    2.395
+   ],
+   [
+    -11.0,
+    2.237
+   ]
+  ]
+ },
+ "unsw_netflow": {
+  "reference": true
+ },
+ "unsw_argus": {
+  "reference": "unsw_netflow",
+  "offset_hours": 0.0,
+  "score": 8.275,
+  "families_used": [
+   "Analysis",
+   "Backdoor",
+   "DoS",
+   "Exploits",
+   "Fuzzers",
+   "Generic",
+   "Scanning",
+   "Shellcode",
+   "Worms"
+  ],
+  "top3": [
+   [
+    0.0,
+    8.275
+   ]
+  ]
+ }
+}

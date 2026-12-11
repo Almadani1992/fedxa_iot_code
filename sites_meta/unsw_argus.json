@@ -1,0 +1,470 @@
+{
+ "site": "unsw_argus",
+ "source": "unsw",
+ "exporter": "argus",
+ "inputs": [
+  "data/raw/unsw_argus/UNSW-NB15_1.csv",
+  "data/raw/unsw_argus/UNSW-NB15_2.csv",
+  "data/raw/unsw_argus/UNSW-NB15_3.csv",
+  "data/raw/unsw_argus/UNSW-NB15_4.csv"
+ ],
+ "num_cols": [
+  "dur",
+  "sbytes",
+  "dbytes",
+  "sttl",
+  "dttl",
+  "sloss",
+  "dloss",
+  "Sload",
+  "Dload",
+  "Spkts",
+  "Dpkts",
+  "swin",
+  "dwin",
+  "stcpb",
+  "dtcpb",
+  "smeansz",
+  "dmeansz",
+  "trans_depth",
+  "res_bdy_len",
+  "Sjit",
+  "Djit",
+  "Sintpkt",
+  "Dintpkt",
+  "tcprtt",
+  "synack",
+  "ackdat",
+  "ct_state_ttl",
+  "ct_flw_http_mthd",
+  "ct_srv_src",
+  "ct_srv_dst",
+  "ct_dst_ltm",
+  "ct_src_ltm",
+  "ct_src_dport_ltm",
+  "ct_dst_sport_ltm",
+  "ct_dst_src_ltm"
+ ],
+ "cat_cols": [
+  "proto",
+  "state",
+  "service",
+  "is_sm_ips_ports",
+  "is_ftp_login",
+  "ct_ftp_cmd"
+ ],
+ "descriptors": {
+  "dur": {
+   "name": "dur",
+   "quantity": "duration",
+   "direction": "both",
+   "stat": "value",
+   "unit": "s",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "sbytes": {
+   "name": "sbytes",
+   "quantity": "bytes",
+   "direction": "fwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "dbytes": {
+   "name": "dbytes",
+   "quantity": "bytes",
+   "direction": "bwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "sttl": {
+   "name": "sttl",
+   "quantity": "ttl",
+   "direction": "fwd",
+   "stat": "value",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "dttl": {
+   "name": "dttl",
+   "quantity": "ttl",
+   "direction": "bwd",
+   "stat": "value",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "sloss": {
+   "name": "sloss",
+   "quantity": "loss_pkts",
+   "direction": "fwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "dloss": {
+   "name": "dloss",
+   "quantity": "loss_pkts",
+   "direction": "bwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "Sload": {
+   "name": "Sload",
+   "quantity": "rate_bytes",
+   "direction": "fwd",
+   "stat": "value",
+   "unit": "bytes_per_s",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "Dload": {
+   "name": "Dload",
+   "quantity": "rate_bytes",
+   "direction": "bwd",
+   "stat": "value",
+   "unit": "bytes_per_s",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "Spkts": {
+   "name": "Spkts",
+   "quantity": "pkts",
+   "direction": "fwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "Dpkts": {
+   "name": "Dpkts",
+   "quantity": "pkts",
+   "direction": "bwd",
+   "stat": "count",
+   "unit": "pkts",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "swin": {
+   "name": "swin",
+   "quantity": "win",
+   "direction": "fwd",
+   "stat": "value",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "dwin": {
+   "name": "dwin",
+   "quantity": "win",
+   "direction": "bwd",
+   "stat": "value",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "stcpb": {
+   "name": "stcpb",
+   "quantity": "tcp_seq",
+   "direction": "fwd",
+   "stat": "first",
+   "unit": "none",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "dtcpb": {
+   "name": "dtcpb",
+   "quantity": "tcp_seq",
+   "direction": "bwd",
+   "stat": "first",
+   "unit": "none",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "smeansz": {
+   "name": "smeansz",
+   "quantity": "pkt_len",
+   "direction": "fwd",
+   "stat": "mean",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "dmeansz": {
+   "name": "dmeansz",
+   "quantity": "pkt_len",
+   "direction": "bwd",
+   "stat": "mean",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "trans_depth": {
+   "name": "trans_depth",
+   "quantity": "trans_depth",
+   "direction": "none",
+   "stat": "value",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "res_bdy_len": {
+   "name": "res_bdy_len",
+   "quantity": "payload_len",
+   "direction": "bwd",
+   "stat": "sum",
+   "unit": "bytes",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "Sjit": {
+   "name": "Sjit",
+   "quantity": "jitter",
+   "direction": "fwd",
+   "stat": "value",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "Djit": {
+   "name": "Djit",
+   "quantity": "jitter",
+   "direction": "bwd",
+   "stat": "value",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "Sintpkt": {
+   "name": "Sintpkt",
+   "quantity": "iat",
+   "direction": "fwd",
+   "stat": "mean",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "Dintpkt": {
+   "name": "Dintpkt",
+   "quantity": "iat",
+   "direction": "bwd",
+   "stat": "mean",
+   "unit": "ms",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "tcprtt": {
+   "name": "tcprtt",
+   "quantity": "rtt",
+   "direction": "both",
+   "stat": "value",
+   "unit": "s",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "synack": {
+   "name": "synack",
+   "quantity": "syn_ack_time",
+   "direction": "both",
+   "stat": "value",
+   "unit": "s",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ackdat": {
+   "name": "ackdat",
+   "quantity": "ack_dat_time",
+   "direction": "both",
+   "stat": "value",
+   "unit": "s",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ct_state_ttl": {
+   "name": "ct_state_ttl",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ct_flw_http_mthd": {
+   "name": "ct_flw_http_mthd",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ct_srv_src": {
+   "name": "ct_srv_src",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ct_srv_dst": {
+   "name": "ct_srv_dst",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ct_dst_ltm": {
+   "name": "ct_dst_ltm",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ct_src_ltm": {
+   "name": "ct_src_ltm",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ct_src_dport_ltm": {
+   "name": "ct_src_dport_ltm",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ct_dst_sport_ltm": {
+   "name": "ct_dst_sport_ltm",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "ct_dst_src_ltm": {
+   "name": "ct_dst_src_ltm",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  },
+  "proto": {
+   "name": "proto",
+   "quantity": "protocol",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:argus"
+  },
+  "state": {
+   "name": "state",
+   "quantity": "conn_state",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:argus"
+  },
+  "service": {
+   "name": "service",
+   "quantity": "service",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:argus"
+  },
+  "is_sm_ips_ports": {
+   "name": "is_sm_ips_ports",
+   "quantity": "port_class",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:argus"
+  },
+  "is_ftp_login": {
+   "name": "is_ftp_login",
+   "quantity": "app_proto",
+   "direction": "none",
+   "stat": "value",
+   "unit": "categorical",
+   "kind": "categorical",
+   "source": "explicit:argus"
+  },
+  "ct_ftp_cmd": {
+   "name": "ct_ftp_cmd",
+   "quantity": "conn_count",
+   "direction": "none",
+   "stat": "count",
+   "unit": "count",
+   "kind": "numeric",
+   "source": "explicit:argus"
+  }
+ },
+ "dropped_identifiers": [
+  "srcip",
+  "sport",
+  "dstip",
+  "dsport",
+  "Stime",
+  "Ltime",
+  "attack_cat",
+  "Label"
+ ],
+ "parser_coverage": [
+  41,
+  41
+ ],
+ "rows_total_in_release": 2540047,
+ "family_counts_in_release": {
+  "Benign": 2218764,
+  "Exploits": 44525,
+  "Scanning": 13987,
+  "DoS": 16353,
+  "Generic": 215481,
+  "Shellcode": 1511,
+  "Fuzzers": 24246,
+  "Worms": 174,
+  "Backdoor": 2329,
+  "Analysis": 2677
+ },
+ "family_counts_sampled_dedup": {
+  "Benign": 29098,
+  "Fuzzers": 20965,
+  "Exploits": 19636,
+  "Generic": 10605,
+  "Scanning": 10118,
+  "DoS": 5502,
+  "Analysis": 2033,
+  "Backdoor": 1881,
+  "Shellcode": 1458,
+  "Worms": 171
+ },
+ "cap_per_family": 30000,
+ "duplicates_removed_in_sample": 49810,
+ "time_nan_fraction": 0.0,
+ "seconds": 29.4
+}

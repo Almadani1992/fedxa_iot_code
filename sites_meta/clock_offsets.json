@@ -1,0 +1,9 @@
+{
+ "botiot_netflow": 0.0,
+ "botiot_cicflowmeter": -36000.0,
+ "toniot_netflow": 0.0,
+ "toniot_zeek": 0.0,
+ "toniot_cicflowmeter": -36000.0,
+ "unsw_netflow": 0.0,
+ "unsw_argus": 0.0
+}
